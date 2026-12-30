@@ -27,7 +27,7 @@ pipeline {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
  		    sonar-scanner \
-                      -Dsonar.projectKey=cloudguard \
+                      -Dsonar.projectKey=Cloudguard \
                       -Dsonar.sources=src \
                       -Dsonar.host.url=${SONAR_URL} \
                       -Dsonar.token=${SONAR_TOKEN} \
