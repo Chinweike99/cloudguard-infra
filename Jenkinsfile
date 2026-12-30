@@ -14,10 +14,9 @@ pipeline {
         stage('1. Rust Lint & Code Quality Gate') {
             steps {
                 dir('app') {
-                    // Run clippy & tests inside official Rust container so host stays clean
                     sh '''
-                    docker run --rm -v "$(pwd)":/usr/src/app -w /usr/src/app rust:1.83-slim-bookworm \
-                      bash -c "rustup component add clippy && cargo clippy -- -D warnings && cargo test"
+		    cargo clippy -- -D warnings
+		    cargo test
                     '''
                 }
             }
@@ -27,9 +26,7 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
-                    docker run --rm --network cicd_default \
-                      -v "$(pwd)/app":/usr/src/app \
-                      sonarsource/sonar-scanner-cli \
+ 		    sonar-scanner \
                       -Dsonar.projectKey=cloudguard \
                       -Dsonar.sources=src \
                       -Dsonar.host.url=${SONAR_URL} \
