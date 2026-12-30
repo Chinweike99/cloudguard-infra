@@ -1,0 +1,18 @@
+# Rust
+/app/target/
+**/*.rs.bk
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Environment variables
+.env
+
+
+# Added by cargo
+
+/target
