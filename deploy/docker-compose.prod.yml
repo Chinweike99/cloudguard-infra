@@ -1,0 +1,11 @@
+services:
+  api:
+    image: ${DOCKER_IMAGE}
+    container_name: cloudguard-api
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      PORT: 8080
+      RUST_LOG: info
+    ports:
+      - "8080:8080"
+    restart: always
