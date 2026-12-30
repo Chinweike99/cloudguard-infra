@@ -6,7 +6,7 @@ pipeline {
         IMAGE_NAME  = "${DOCKER_USER}/cloudguard"
         IMAGE_TAG   = "build-${env.BUILD_NUMBER}"
         APP_EC2_IP  = "10.1.10.60"
-        ALB_URL     = "http://amazonaws.com"
+        ALB_URL = "http://cloudguard-alb-34441035.us-east-1.elb.amazonaws.com"
         SONAR_URL   = "http://sonarqube:9000"
     }
 
